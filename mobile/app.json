@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "MyHome",
+    "slug": "myhome",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/myhome.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "local.myhome.control",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "MyHome connects to your home computer to control your TV stick and other home devices.",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true, "NSAllowsArbitraryLoads": true }
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#070708",
+        "foregroundImage": "./assets/myhome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/myhome.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      ["expo-audio", { "microphonePermission": "Allow MyHome to send your voice command to your TV stick.", "enableBackgroundRecording": false, "enableBackgroundPlayback": false }]
+    ]
+  }
+}

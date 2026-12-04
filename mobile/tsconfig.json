@@ -1,0 +1,7 @@
+{
+  "extends": "expo/tsconfig.base",
+  "exclude": ["src/**/*.test.ts"],
+  "compilerOptions": {
+    "strict": true
+  }
+}

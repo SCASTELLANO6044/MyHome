@@ -1,0 +1,50 @@
+{
+  "smarttube.png": {
+    "origin": "Original org.smarttube.stable launcher artwork copied from the household's installed APK export, entry res/3a.png.",
+    "package": "org.smarttube.stable",
+    "archive_entry": "res/3a.png",
+    "original_sha256": "b9f977832d162f1a9e65e2df6fb6a1ae352121073563b43e1837f8fbcf79601b",
+    "output_sha256": "4bc12a383bb313a7fbf9cebb5a8d38aa6458eae1cdbb36e5127a478cceba9207",
+    "pixel_changes": false
+  },
+  "netflix.png": {
+    "origin": "Original com.netflix.ninja launcher artwork copied from the household's installed APK export, entry res/mipmap-xxhdpi-v4/ic_launcher.png.",
+    "package": "com.netflix.ninja",
+    "archive_entry": "res/mipmap-xxhdpi-v4/ic_launcher.png",
+    "original_sha256": "f78908bf9f8363c1f91a735f17914c8b5c07c8484597351848a89d30586318ec",
+    "output_sha256": "9a45dcf19d1e0d16ae50dad4f1f14d9517bfcbfa6749c522a21870d139f9052b",
+    "pixel_changes": false
+  },
+  "nordvpn.png": {
+    "origin": "Original com.nordvpn.android launcher artwork copied from the household's installed APK export, entry res/mipmap-xxxhdpi-v4/ic_launcher.png.",
+    "package": "com.nordvpn.android",
+    "archive_entry": "res/mipmap-xxxhdpi-v4/ic_launcher.png",
+    "original_sha256": "aeb8019ff49078ac7878f12caa018536a51626e38612ca653e6f6976b1892a8a",
+    "output_sha256": "b5451c11225b81456a81d7fbebf4399e9eafab2c9b9b78b3bcc107c4054f5160",
+    "pixel_changes": false
+  },
+  "tdtchannels.png": {
+    "origin": "Original com.tdtchannels.player launcher artwork copied from the household's installed APK export, entry res/mipmap-xxxhdpi-v4/ic_launcher.png.",
+    "package": "com.tdtchannels.player",
+    "archive_entry": "res/mipmap-xxxhdpi-v4/ic_launcher.png",
+    "original_sha256": "bc15308040088c781d0a45b11e36f948d4f70d55462ec96d84a72fb88035818f",
+    "output_sha256": "78c2dedf96bbbf02209885125d2853246bcba711e6e01181ac95680b3c0c944d",
+    "pixel_changes": false
+  },
+  "rbtv.png": {
+    "origin": "Original com.rblive.tv launcher artwork copied from the household's installed APK export, entry res/5p.png.",
+    "package": "com.rblive.tv",
+    "archive_entry": "res/5p.png",
+    "original_sha256": "f167ef118382bcc281a720c3899fd33a61d003fad2565f85189a14aea7c8a7d9",
+    "output_sha256": "cd2e7ad05673eb1ec5346df8fad54982274e055ff19ba270241b7328f07bcfd2",
+    "pixel_changes": false
+  },
+  "sportzx.webp": {
+    "origin": "Original com.sportzx.live launcher artwork copied from the household's installed APK export, entry okhttp3/dw.",
+    "package": "com.sportzx.live",
+    "archive_entry": "okhttp3/dw",
+    "original_sha256": "2f99aea926898383a10589cfcc413802412dba70c5854ffda77022883b55a520",
+    "output_sha256": "84548321fad75a28a8a8a667577fd4c0cfb2977ed020ff48d2e99315d64756be",
+    "pixel_changes": false
+  }
+}

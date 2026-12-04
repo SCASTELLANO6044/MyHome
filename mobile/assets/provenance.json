@@ -1,0 +1,4 @@
+{
+  "myhome.png": { "origin": "Original geometric house and television icon drawn by scripts/Generate-AppIcon.ps1", "colors": ["#070708", "#D9DDE4"] },
+  "starter_assets": { "origin": "Unused create-expo-app blank-typescript scaffold artwork. App configuration uses myhome.png." }
+}
