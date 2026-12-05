@@ -33,7 +33,7 @@ Close the Expo terminal to stop the phone development server. Double-click **Sto
 | iPhone keyboard | Send Unicode text, Delete and Enter after selecting a TV text field. Some TV apps/keyboard screens handle input differently. |
 | Voice search | Native iPhone records up to 14 seconds of 8 kHz, 16-bit mono WAV and sends it to the stick’s assistant if the Remote Service negotiates voice support. Recording is canceled on leaving the screen or backgrounding. No speech is stored by MyHome after the request. The TV’s assistant may use its usual online services. |
 | App shortcuts | SmartTube, Netflix, NordVPN, TDTChannels, RBTV+ (TV) and SportzX, with their original installed-app icons bundled for offline use. Add/remove shortcuts by package name or deep link. On the existing stick, package shortcuts use its already-authorized debugging connection because the disabled Google launcher cannot handle package links. Other devices use Remote v2 app links unless configured for direct launching. No app installation is performed. |
-| Settings and search | Open the TV’s settings/search interface; navigate those interfaces with the remote. |
+| Settings and search | Settings opens the stick's system Settings screen directly over its existing authorized connection. Search sends the standard remote search key. Navigate both interfaces with the remote. |
 | Live TV and extra keys | Channel, guide, digits, information, captions, and color buttons; the active app must implement them. |
 | TV power, volume, mute, input | Opt-in HDMI-CEC controls in Device details. Commands can affect only the stick’s internal volume/standby on some hardware. Must be verified with the actual television. |
 | Infrared buttons | An iPhone has no IR transmitter. If the stock remote uses IR for the television, those buttons require an external IR device and its own adapter. |
@@ -70,7 +70,7 @@ npm run export:web
 npx expo export --platform ios --output-dir dist-ios
 ```
 
-Validated locally: 33 bridge tests; 6 mobile tests covering the connection client and recording cleanup; strict TypeScript; Expo lint; Expo dependency alignment; web and iOS JavaScript exports; browser interactions at phone size. Automated unit tests use an injected transport. A separate actual-device check opened all six shortcuts through the running bridge and confirmed their foreground activities on the TV. Voice recording, device reconnection and HDMI-CEC responses still require the iPhone/TV test. Browser screenshots are not native iOS evidence.
+Validated locally: 38 bridge tests; 6 mobile tests covering the connection client and recording cleanup; strict TypeScript; Expo lint; Expo dependency alignment; web and iOS JavaScript exports; browser interactions at phone size. Automated unit tests use an injected transport. Separate actual-device checks opened all six shortcuts and system Settings through the running bridge and confirmed their foreground activities on the TV. Voice recording, device reconnection and HDMI-CEC responses still require the iPhone/TV test. Browser screenshots are not native iOS evidence.
 
 The framework’s fingerprint tool uses a patched `minimatch` override. The final npm audit reported zero known vulnerabilities.
 

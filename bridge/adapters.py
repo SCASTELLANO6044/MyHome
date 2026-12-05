@@ -13,7 +13,7 @@ from androidtvremote2 import AndroidTVRemote, CannotConnect, ConnectionClosed, I
 from androidtvremote2.exceptions import VoiceSessionInProgress
 
 from .models import Problem
-from .shortcuts import launch_package
+from .shortcuts import launch_package, open_settings
 
 
 KEYS = {
@@ -114,6 +114,8 @@ class AndroidTVAdapter:
     async def key(self, key: str, hold_ms: int):
         async with self.lock:
             self.require_connection()
+            if key == 'settings' and await open_settings(self.directory, self.device['host']):
+                return
             if hold_ms:
                 self.remote.send_key_command(KEYS[key], "START_LONG")
                 try:

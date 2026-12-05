@@ -53,6 +53,12 @@ Updated the household's saved shortcuts, new-device defaults and demo to SmartTu
 
 Added 36 pt artwork to the existing glass rows with decorative images hidden from accessibility. Labels, separate remove actions, haptics and static press appearance remain. Lint, typecheck, all 6 mobile tests, 33 bridge tests and both exports passed. All six requested apps opened through the authenticated production bridge and their foreground activities were verified on the stick; returned the TV to SmartTube. Valid 390 × 844 web captures of the shortcut list are `shortcut-icons-top-web.jpg` and `shortcut-icons-bottom-web.jpg` under `.impeccable/review`. All icon images decoded, the demo SportzX action worked and browser error logs were empty. This covers browser fallback rendering and TV launches; native iPhone icon appearance awaits reload and user inspection.
 
+## More / Settings button repair — December 5, 2026
+
+The button sent the standard Settings key, which this stick did not open. For the already-configured household TV, it now resolves the fixed `android.settings.SETTINGS` action and opens that Settings activity using the existing authorized connection. Configuration, device selection, serial verification and bounded subprocess behavior are shared with app shortcuts. Unconfigured TVs retain the standard key path. Missing activities, Android launch errors and timeouts are reported without silently retrying an ignored key; ordinary remote buttons retain their existing transport and haptics.
+
+All 38 bridge tests passed, including Settings dispatch, standard-key fallback, explicit failures and the existing app-shortcut regressions. Reloaded the recorded MyHome bridge and preserved pairing. The authenticated production `key/settings` request opened `com.android.tv.settings/.MainSettings` on the actual stick, confirmed by its foreground activity and recorded in `.runtime/settings-verification.json`. The idle debugging service needed its existing connection restored during verification; no other attached sessions were present. No TV settings values, app installs, launcher files or pairing permissions were changed. No mobile code or visual behavior changed in this repair.
+
 ## Original running state at handoff
 
 The final local bridge is running on port 8787 with the known stick registered but unpaired. The temporary Expo development server was stopped so the Windows launcher can start it after the user's own Expo sign-in. No paid build, cloud distribution, firmware change, app installation on the TV, or new TV pairing was performed.

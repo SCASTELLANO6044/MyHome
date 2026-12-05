@@ -141,3 +141,69 @@ async def test_slow_launch_reports_app_specific_timeout_without_retry(monkeypatc
         await shortcuts.launch_package(tmp_path, HOST, TARGET)
     assert error.value.status == 503
     assert len(calls) == 1
+
+
+async def test_settings_opens_system_screen_once_and_other_keys_stay_remote(configured, monkeypatch):
+    directory, calls, original = configured
+    async def run(adb, *args):
+        if "resolve-activity" in args:
+            calls.append(args)
+            assert args[-2:] == ("-a", "android.settings.SETTINGS")
+            return "priority=1\ncom.android.tv.settings/.MainSettings"
+        return await original(adb, *args)
+    monkeypatch.setattr(shortcuts, "_run", run)
+    adapter = AndroidTVAdapter({"host": HOST}, directory / 'tv')
+    adapter.connected = True
+    keys = []
+    class Remote:
+        def send_key_command(self, *args): keys.append(args)
+    adapter.remote = Remote()
+    await adapter.key('settings', 0)
+    await adapter.key('up', 0)
+    assert keys == [('DPAD_UP',)]
+    launches = [args for args in calls if 'start' in args]
+    assert len(launches) == 1
+    assert launches[0][:3] == ('-s', SERIAL, 'shell')
+    assert launches[0][-2:] == ('-n', 'com.android.tv.settings/.MainSettings')
+    assert 'android.settings.SETTINGS' in launches[0]
+
+
+async def test_settings_keeps_standard_remote_key_for_unconfigured_tv(tmp_path):
+    adapter = AndroidTVAdapter({"host": HOST}, tmp_path / 'tv')
+    adapter.connected = True
+    keys = []
+    class Remote:
+        def send_key_command(self, *args): keys.append(args)
+    adapter.remote = Remote()
+    await adapter.key('settings', 0)
+    assert keys == [('SETTINGS',)]
+
+
+@pytest.mark.parametrize('failure', ['missing-screen', 'android-error'])
+async def test_settings_errors_are_reported_without_silent_key_retry(configured, monkeypatch, failure):
+    directory, calls, original = configured
+    async def run(adb, *args):
+        if 'resolve-activity' in args:
+            calls.append(args)
+            return 'No activity found' if failure == 'missing-screen' else 'com.android.tv.settings/.MainSettings'
+        if 'start' in args:
+            calls.append(args)
+            return 'Starting: Intent {}\nError: Permission denied'
+        return await original(adb, *args)
+    monkeypatch.setattr(shortcuts, '_run', run)
+    adapter = AndroidTVAdapter({"host": HOST}, directory / 'tv')
+    adapter.connected = True
+    class Remote:
+        def send_key_command(self, *args): pytest.fail('A configured failure must not silently retry a key')
+    adapter.remote = Remote()
+    with pytest.raises(Problem, match='Settings'):
+        await adapter.key('settings', 0)
+    assert len([args for args in calls if 'start' in args]) == (failure == 'android-error')
+
+
+async def test_settings_timeout_is_explicit(monkeypatch, tmp_path):
+    async def slow(*args): raise TimeoutError
+    monkeypatch.setattr(shortcuts, '_connection', slow)
+    with pytest.raises(Problem, match='too long to open Settings') as error:
+        await shortcuts.open_settings(tmp_path, HOST)
+    assert error.value.status == 503
