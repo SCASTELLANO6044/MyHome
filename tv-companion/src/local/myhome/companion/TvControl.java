@@ -117,7 +117,8 @@ final class TvControl {
         }
         Integer key=KEYS.get(name);if(key==null)throw new IOException("That remote button is not available.");
         if(hold<0||hold>1500)throw new IOException("Use a held press of up to 1500 milliseconds.");
-        if(Arrays.asList("power","volume_up","volume_down","mute","input").contains(name)&&!prefs.getBoolean("cec",false)) throw new IOException("Enable the TV's HDMI-CEC controls in Device details first.");
+        // Media volume is local to the stick and does not require television CEC.
+        if(Arrays.asList("power","input").contains(name)&&!prefs.getBoolean("cec",false)) throw new IOException("Enable the TV's HDMI-CEC controls in Device details first.");
         shell("input keyevent "+(hold>0?"--longpress ":"")+key);
     }
     synchronized void text(String text) throws Exception {if(text.isEmpty()||text.length()>2000)throw new IOException("Enter between 1 and 2000 characters.");shell("input text "+quote(text.replace(" ","%s")));}

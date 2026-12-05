@@ -30,7 +30,7 @@ KEYS = {
     "yellow": "PROG_YELLOW", "blue": "PROG_BLUE",
     **{str(i): str(i) for i in range(10)},
 }
-TV_KEYS = {"power", "volume_up", "volume_down", "mute", "input"}
+TV_KEYS = {"power", "input"}
 
 
 class DeviceAdapter(Protocol):

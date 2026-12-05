@@ -13,7 +13,7 @@ export type RootStack = {
   HomeTabs: undefined; Remote: { id: string }; ConnectHome: undefined;
   AddDevice: undefined; DeviceDetails: { id: string };
 };
-export const TV_KEYS = new Set(['power', 'volume_up', 'volume_down', 'mute', 'input']);
+export const TV_KEYS = new Set(['power', 'input']);
 export const demoDevices: Device[] = [{
   id: 'demo-living', kind: 'android_tv', name: 'Living room TV', room: 'Living room', host: '10.0.1.10',
   paired: true, connected: true, cec: false, voice_supported: false, is_on: true,

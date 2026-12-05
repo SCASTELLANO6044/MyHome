@@ -48,6 +48,10 @@ export function RemoteScreen({ route, navigation }: NativeStackScreenProps<RootS
       </View>
       {tab === 'Remote' && <>
         <View style={{ alignItems: 'center', gap: 16 }}>
+          <View style={{ flexDirection: 'row', gap: 36, justifyContent: 'center' }}>
+            <View style={{ alignItems: 'center', gap: 6 }}>{control('volume_down', 'Volume down', true)}<Copy secondary style={{ fontSize: 14 }}>Volume down</Copy></View>
+            <View style={{ alignItems: 'center', gap: 6 }}>{control('volume_up', 'Volume up', true)}<Copy secondary style={{ fontSize: 14 }}>Volume up</Copy></View>
+          </View>
           <DirectionalPad disabled={disabled} onKey={key} />
           <Copy secondary style={{ fontSize: 13, textAlign: 'center' }}>Hold OK to move an app on your TV home screen.</Copy>
           <View style={{ flexDirection: 'row', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>{control('back', 'Back')}{control('home', 'TV home', true)}{control('menu', 'Menu', true)}</View>
@@ -57,7 +61,8 @@ export function RemoteScreen({ route, navigation }: NativeStackScreenProps<RootS
           {showKeyboard && <><Field label="Text for the TV" placeholder="Search or enter text…" multiline value={text} onChangeText={setText} maxLength={2000} autoCorrect={false} /><Copy secondary style={{ fontSize: 14 }}>Select a text field on the TV first. Some apps handle keyboard input differently.</Copy><Button title="Send text" loading={home.busy} disabled={!text.trim() || !device.connected} onPress={async () => { if (await home.action(device.id, 'text', { text })) setText(''); }} /><View style={[styles.row, { flexWrap: 'wrap' }]}><Button title="Delete" icon="delete" variant="secondary" disabled={disabled} onPress={() => key('delete')} /><Button title="Enter" icon="enter" variant="secondary" disabled={disabled} onPress={() => key('enter')} /></View></>}
         </View>
         <VoiceControl deviceId={device.id} supported={device.connected && device.voice_supported && !home.demo} />
-        {device.cec ? <View style={styles.section}><Heading>TV controls</Heading><View style={{ flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>{control('volume_down', 'Volume down', true)}{control('mute', 'Mute')}{control('volume_up', 'Volume up', true)}{control('power', 'Toggle TV or stick power')}</View><Copy secondary style={{ fontSize: 14 }}>{device.volume ? `${device.volume.muted ? 'Muted' : `Reported volume: ${device.volume.level} of ${device.volume.max}`}. ` : ''}The TV must support HDMI-CEC. These commands may control only the stick’s internal volume or standby.</Copy></View> : <Row icon="info" title="TV power & volume" detail="Set up HDMI-CEC controls in Device details. Infrared needs a separate accessory." onPress={() => navigation.navigate('DeviceDetails', { id: device.id })} />}
+        <View style={styles.section}><Heading>Sound</Heading><View style={styles.row}>{control('mute', 'Mute')}</View><Copy secondary style={{ fontSize: 14 }}>Volume controls the stick’s audio output. Your TV’s own volume stays separate.</Copy></View>
+        {device.cec ? <View style={styles.section}><Heading>TV controls</Heading><View style={styles.row}>{control('power', 'Toggle TV or stick power')}</View><Copy secondary style={{ fontSize: 14 }}>TV power and input depend on HDMI-CEC support. Power may only toggle the stick’s standby state.</Copy></View> : <Row icon="info" title="TV power & input" detail="Set up HDMI-CEC controls in Device details. Infrared needs a separate accessory." onPress={() => navigation.navigate('DeviceDetails', { id: device.id })} />}
       </>}
       {tab === 'Apps' && <View style={styles.section}>
         <Heading>Open an app</Heading><Copy secondary>Shortcuts from your stick’s saved app list. An app must still be installed and support launching from the remote.</Copy>

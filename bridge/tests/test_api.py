@@ -171,6 +171,15 @@ async def test_stick_standby_and_wake_do_not_require_tv_cec(client):
     assert client.app[STATE].adapter(device['id']).events == [('key', 'sleep', 0), ('key', 'wake', 0)]
 
 
+async def test_stick_volume_does_not_require_tv_cec(client):
+    device, prefix = await paired(client)
+    assert not device['cec']
+    for key in ('volume_down', 'volume_up', 'mute'):
+        assert (await client.post(prefix + '/key', headers=AUTH, json={'key': key})).status == 200
+    assert client.app[STATE].adapter(device['id']).events == [
+        ('key', 'volume_down', 0), ('key', 'volume_up', 0), ('key', 'mute', 0)]
+
+
 async def test_address_change_requires_pairing_and_drops_old_connection(client):
     device, prefix = await paired(client)
     old = client.app[STATE].adapter(device["id"])

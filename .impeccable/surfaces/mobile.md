@@ -13,3 +13,5 @@ STORY: Connect the home bridge, add and pair the stick, then control it. Demo mo
 FIRST VIEWPORT: Native header and room list at home; remote connection status, the labelled Device details button, glass segmented selector, and one large glass directional pad with a silver center. The signature is a silver center island within a dark optical surface, responding through haptics without press flashes.
 FORM: Preserve the established screen composition and native back gestures. User-pinned materials: “luxury looking black and silver colors” and “apple liquid glass”. seed: none (pinned). No alternative palette or composition round is required for this material restyle.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+Volume extension: two labeled 64 pt glass controls sit directly above the directional pad on the Remote segment. Volume down/up and Mute control the stick audio independently of the external TV HDMI-CEC opt-in. Preserve static press visuals, existing native haptics, and disabled/offline states.

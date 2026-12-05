@@ -80,3 +80,9 @@ This verifies the TV-hosted controller, native TV setup and desktop browser clie
 ## Original running state at handoff
 
 The final local bridge is running on port 8787 with the known stick registered but unpaired. The temporary Expo development server was stopped so the Windows launcher can start it after the user's own Expo sign-in. No paid build, cloud distribution, firmware change, app installation on the TV, or new TV pairing was performed.
+
+## Volume buttons — December 5, 2026
+
+Added visible Volume down/up controls above the direction pad using the established static glass buttons. Mute remains in Sound. Removed the HDMI-CEC gate for stick audio in both controllers; television power/input stay gated. Device details and About distinguish stick audio from the television hardware volume.
+
+All 46 bridge tests, 9 mobile tests, lint, typecheck, web export and signed Android build passed. Installed the updated companion preserving its own key and phone connection. Direct authenticated TV API volume-down/up changed the actual HDMI media stream from 6 to 5 to 6 with CEC disabled. Real browser clicks produced no error banner and left volume at 6. The 390 x 844 capture shows both labeled controls above the pad with no clipping; screenshot: `.impeccable/review/volume-controls-web.jpg`. Actual iPhone reload remains the user acceptance check.
