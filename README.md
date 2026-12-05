@@ -2,7 +2,21 @@
 
 An iPhone home-control app with a Google TV / Android TV module for your realme 4K Google TV Stick. Built with React Native and Expo so you can develop and test from Windows. The stick stays connected to your existing non-smart television.
 
-## Test on your iPhone — no Mac
+## Install on your iPhone for free — PC can be off
+
+The separate **MyHome Controller** companion is installed and paired on the household's TV stick. It serves the phone interface and sends commands locally on the stick. The Windows bridge and Expo development server are not used by this Home Screen version.
+
+1. On the TV, open **MyHome Controller**. Scan its private QR with the iPhone Camera app and open the link in Safari.
+2. In Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** when offered, then tap **Add**. [Apple's instructions](https://support.apple.com/en-az/guide/iphone/iphea86e5236/26/ios/26).
+3. Open the **MyHome** icon on your iPhone. The TV companion is already paired. Keep the stick powered and both devices on home Wi-Fi; the PC can be off.
+
+This is the free Home Screen web-app version. It retains the black/silver remote, app icons, navigation, app shortcuts, Settings and standby/wake. Safari does not provide the native iPhone haptic feedback or native Liquid Glass, and microphone recording is unavailable over this local HTTP connection. Browser controls use the frosted-glass fallback. It currently controls the stick hosting the companion; the PC-based version remains available for multi-stick development.
+
+The TV's existing Wireless debugging must stay enabled. After a full restart, if that setting is off, enable it again on the TV; no PC is needed. If the TV forgets the companion's authorization, use **Pair controller again** in the offline remote. If its network address changes, rescan the TV's current QR and update the Home Screen shortcut. The home connection is saved on the iPhone for this TV-hosted mode; the private QR must stay within the household.
+
+Companion source, build instructions and operational details are in [tv-companion/README.md](tv-companion/README.md). Actual iPhone Home Screen installation remains a user step; it cannot be performed from this Windows session.
+
+## PC-based Expo Go preview — no Mac
 
 1. Install [Expo Go](https://apps.apple.com/us/app/expo-go/id982107779) on your iPhone. The App Store app is free. Create a free Expo account if needed.
 2. On Windows, open **File Explorer**, paste `C:\Coding\Git Repositories\MyHome` into its address bar, and press Enter. Double-click **Start MyHome.cmd**. A terminal window opens; leave it open while setup finishes.
@@ -29,6 +43,7 @@ Close the Expo terminal to stop the phone development server. Double-click **Sto
 | Function | Implementation and limits |
 | --- | --- |
 | Directional navigation, OK, Back, Home, Menu | Android TV Remote v2 buttons. Hold arrows, OK, Home or Menu for a held press. Holding OK supports the existing launcher’s move action. |
+| Stick power | Power button at the top right of the remote switches between Turn off and Turn on. It puts the stick in standby and wakes it again without requiring HDMI-CEC. Uses explicit sleep/wake commands on the existing authorized connection and waits for the Remote Service to confirm the state. The stick must stay powered and connected. |
 | Playback | Play/pause, play, pause, stop, rewind, fast forward, previous, next; the active app must handle the key. |
 | iPhone keyboard | Send Unicode text, Delete and Enter after selecting a TV text field. Some TV apps/keyboard screens handle input differently. |
 | Voice search | Native iPhone records up to 14 seconds of 8 kHz, 16-bit mono WAV and sends it to the stick’s assistant if the Remote Service negotiates voice support. Recording is canceled on leaving the screen or backgrounding. No speech is stored by MyHome after the request. The TV’s assistant may use its usual online services. |
@@ -70,7 +85,7 @@ npm run export:web
 npx expo export --platform ios --output-dir dist-ios
 ```
 
-Validated locally: 38 bridge tests; 6 mobile tests covering the connection client and recording cleanup; strict TypeScript; Expo lint; Expo dependency alignment; web and iOS JavaScript exports; browser interactions at phone size. Automated unit tests use an injected transport. Separate actual-device checks opened all six shortcuts and system Settings through the running bridge and confirmed their foreground activities on the TV. Voice recording, device reconnection and HDMI-CEC responses still require the iPhone/TV test. Browser screenshots are not native iOS evidence.
+Validated locally: 45 bridge tests; 6 mobile tests covering the connection client and recording cleanup; strict TypeScript; Expo lint; Expo dependency alignment; web and iOS JavaScript exports; browser interactions at phone size. Automated unit tests use an injected transport. Separate actual-device checks opened all six shortcuts and system Settings and confirmed both standby and wake through the running bridge. Voice recording, device reconnection and HDMI-CEC responses still require the iPhone/TV test. Browser screenshots are not native iOS evidence.
 
 The framework’s fingerprint tool uses a patched `minimatch` override. The final npm audit reported zero known vulnerabilities.
 

@@ -12,3 +12,4 @@ dist-ios/
 test-results/
 .runtime/
 .impeccable/review/
+tv-companion/build/

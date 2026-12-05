@@ -8,6 +8,8 @@ ios
 ## Stack
 React Native with Expo and TypeScript. The user has Windows and an iPhone, with no Mac; testing must work on the iPhone from Windows. A local Python bridge handles Android TV Remote v2 connections. Native distribution remains a separate signing step.
 
+The user subsequently requested installed, PC-independent use and explicitly chose a completely free Home Screen web app. They approved installing and pairing the separate TV companion. The Android companion now serves the production phone UI and controls its own stick locally; the Python/Expo workflow remains the PC-based native preview. Native iPhone signing was not purchased or initiated.
+
 ## Users and purpose
 One household controls multiple home devices from an iPhone. The first implemented module controls the existing Google TV stick attached to a non-smart television. Other device categories need their own adapters before they can be added.
 
@@ -22,3 +24,5 @@ The phone, Windows computer and stick share a trusted private network. The compu
 
 ## Visual commitment
 The user requested a luxury black-and-silver palette with Apple Liquid Glass. Preserve the existing working device-details button and vibration-only press feedback. Use real native glass when supported, with a readable frosted/opaque fallback for other systems and Reduce Transparency.
+
+The free Home Screen version uses browser frosted glass; it does not claim native Liquid Glass, microphone recording on local HTTP, or native iPhone haptics. Phone installation is Safari's Add to Home Screen flow, while the paired controller and its new key remain on the TV stick. No PC control credential is exported to the companion.

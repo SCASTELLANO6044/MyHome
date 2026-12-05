@@ -13,7 +13,7 @@ from androidtvremote2 import AndroidTVRemote, CannotConnect, ConnectionClosed, I
 from androidtvremote2.exceptions import VoiceSessionInProgress
 
 from .models import Problem
-from .shortcuts import launch_package, open_settings
+from .shortcuts import launch_package, open_settings, set_standby
 
 
 KEYS = {
@@ -23,7 +23,7 @@ KEYS = {
     "play": "MEDIA_PLAY", "pause": "MEDIA_PAUSE", "stop": "MEDIA_STOP",
     "rewind": "MEDIA_REWIND", "fast_forward": "MEDIA_FAST_FORWARD",
     "previous": "MEDIA_PREVIOUS", "next": "MEDIA_NEXT", "delete": "DEL", "enter": "ENTER",
-    "power": "POWER", "volume_up": "VOLUME_UP", "volume_down": "VOLUME_DOWN",
+    "power": "POWER", "sleep": "SLEEP", "wake": "WAKEUP", "volume_up": "VOLUME_UP", "volume_down": "VOLUME_DOWN",
     "mute": "VOLUME_MUTE", "input": "TV_INPUT", "channel_up": "CHANNEL_UP",
     "channel_down": "CHANNEL_DOWN", "guide": "GUIDE", "info": "INFO",
     "captions": "CAPTIONS", "red": "PROG_RED", "green": "PROG_GREEN",
@@ -116,6 +116,9 @@ class AndroidTVAdapter:
             self.require_connection()
             if key == 'settings' and await open_settings(self.directory, self.device['host']):
                 return
+            if key in {'sleep', 'wake'}:
+                await self.set_power(key == 'wake')
+                return
             if hold_ms:
                 self.remote.send_key_command(KEYS[key], "START_LONG")
                 try:
@@ -124,6 +127,26 @@ class AndroidTVAdapter:
                     self.remote.send_key_command(KEYS[key], "END_LONG")
             else:
                 self.remote.send_key_command(KEYS[key])
+
+    async def set_power(self, on: bool):
+        confirmed = asyncio.Event()
+        def changed(is_on: bool):
+            if is_on == on:
+                confirmed.set()
+        self.remote.add_is_on_updated_callback(changed)
+        try:
+            try:
+                async with asyncio.timeout(12):
+                    if not await set_standby(self.directory, self.device['host'], on):
+                        self.remote.send_key_command(KEYS['wake' if on else 'sleep'])
+                    if self.remote.is_on == on:
+                        return
+                    async with asyncio.timeout(3):
+                        await confirmed.wait()
+            except TimeoutError:
+                raise Problem("The stick did not confirm its power state. Check the TV, then try again.", 503) from None
+        finally:
+            self.remote.remove_is_on_updated_callback(changed)
 
     async def text(self, text: str):
         async with self.lock:

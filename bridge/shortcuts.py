@@ -121,6 +121,18 @@ async def open_settings(directory: Path, host: str) -> bool:
         raise Problem("The stick took too long to open Settings. Wait a moment, then try again.", 503) from None
 
 
+async def set_standby(directory: Path, host: str, on: bool) -> bool:
+    """Use explicit, idempotent wake/sleep keys on the configured stick."""
+    connection = await _connection(directory, host)
+    if not connection:
+        return False
+    adb, serial = connection
+    output = await _run(adb, '-s', serial, 'shell', 'input', 'keyevent', 'WAKEUP' if on else 'SLEEP')
+    if re.search(r'(?im)\b(error|exception|denied)\b', output):
+        raise Problem("The stick could not change its power state. Check its connection, then try again.", 503)
+    return True
+
+
 async def _connection(directory: Path, host: str) -> tuple[str, str] | None:
     config_path = directory / "shortcuts.json"
     if not config_path.exists():

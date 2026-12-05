@@ -207,3 +207,17 @@ async def test_settings_timeout_is_explicit(monkeypatch, tmp_path):
     with pytest.raises(Problem, match='too long to open Settings') as error:
         await shortcuts.open_settings(tmp_path, HOST)
     assert error.value.status == 503
+
+
+@pytest.mark.parametrize(('on', 'command'), [(False, 'SLEEP'), (True, 'WAKEUP')])
+async def test_direct_power_uses_only_fixed_wake_sleep_on_verified_tv(configured, monkeypatch, on, command):
+    directory, calls, original = configured
+    async def run(adb, *args):
+        if 'input' in args:
+            calls.append(args)
+            return ''
+        return await original(adb, *args)
+    monkeypatch.setattr(shortcuts, '_run', run)
+    assert await shortcuts.set_standby(directory, HOST, on)
+    assert calls[-1] == ('-s', SERIAL, 'shell', 'input', 'keyevent', command)
+    assert not any('start' in args for args in calls)

@@ -3,6 +3,7 @@ import { AppState, Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { request, parseConnection } from './api';
 import { Connection, demoDevices, Device } from './types';
+import { readWebConnection, saveWebConnection } from './webConnection';
 
 type HomeContextValue = {
   devices: Device[]; connection: Connection | null; demo: boolean; loading: boolean;
@@ -20,8 +21,11 @@ const Context = createContext<HomeContextValue | null>(null);
 const STORAGE_KEY = 'myhome.connection.v1';
 
 async function saveConnection(connection: Connection | null) {
-  // The browser preview keeps the home key in memory only.
-  if (Platform.OS === 'web') return;
+  if (Platform.OS === 'web') {
+    saveWebConnection(globalThis.localStorage, connection);
+    if (!connection) globalThis.history.replaceState(null, '', globalThis.location.pathname + globalThis.location.search);
+    return;
+  }
   if (connection) await SecureStore.setItemAsync(STORAGE_KEY, JSON.stringify(connection));
   else await SecureStore.deleteItemAsync(STORAGE_KEY);
 }
@@ -44,15 +48,16 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const fromQR = Platform.OS === 'web' ? new URLSearchParams(globalThis.location.hash.slice(1)).get('setup') : null;
-        if (fromQR) globalThis.history.replaceState(null, '', globalThis.location.pathname + globalThis.location.search);
-        const saved = Platform.OS === 'web' ? fromQR : await SecureStore.getItemAsync(STORAGE_KEY);
+        const saved = Platform.OS === 'web' ? fromQR || readWebConnection(globalThis.localStorage) : await SecureStore.getItemAsync(STORAGE_KEY);
         if (saved && !disposed) {
           const parsed = parseConnection(saved);
           if (Platform.OS === 'web') {
-            const result = await request<Device[]>(parsed, '/devices');
-            if (disposed) return;
-            setDevices(result);
+            // TV setup URLs retain their private fragment for Home Screen installation.
+            if (fromQR && parsed.mode !== 'tv') globalThis.history.replaceState(null, '', globalThis.location.pathname + globalThis.location.search);
+            await saveConnection(parsed);
           }
+          // Restore identity before network I/O; refresh retries after Wi-Fi settles.
+          if (disposed) return;
           active.current = parsed;
           setConnection(parsed);
         }
@@ -131,6 +136,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
         setDevices(previous => previous.map(device => device.id !== id ? device : {
           ...device,
           connected: operation === 'connect' ? true : device.connected,
+          is_on: data.key === 'sleep' ? false : data.key === 'wake' ? true : device.is_on,
           current_app: operation === 'launch' ? (device.apps.find(a => a.id === data.app_id)?.target ?? device.current_app) : data.key === 'home' ? 'local.tv.home' : device.current_app,
         }));
         if (showProgress) setNotice('Demo · Connected');

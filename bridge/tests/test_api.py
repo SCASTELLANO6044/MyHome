@@ -163,6 +163,14 @@ async def test_guard_cec_invalid_buttons_and_hold_duration(client):
     assert (await client.post(prefix + '/key', headers=AUTH, json={"key": "power"})).status == 200
 
 
+async def test_stick_standby_and_wake_do_not_require_tv_cec(client):
+    device, prefix = await paired(client)
+    assert not device['cec']
+    for key in ('sleep', 'wake'):
+        assert (await client.post(prefix + '/key', headers=AUTH, json={'key': key})).status == 200
+    assert client.app[STATE].adapter(device['id']).events == [('key', 'sleep', 0), ('key', 'wake', 0)]
+
+
 async def test_address_change_requires_pairing_and_drops_old_connection(client):
     device, prefix = await paired(client)
     old = client.app[STATE].adapter(device["id"])

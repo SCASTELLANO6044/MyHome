@@ -4,6 +4,8 @@ Mode: Operate. Native iPhone task flows, portrait first; readable at large text 
 
 Local extension: the Apps segment retains glass rows and adds original bundled 36 pt app artwork beside the labels. Requested list: SmartTube, Netflix, NordVPN, TDTChannels, RBTV+ (TV), SportzX. Decorative artwork is hidden from accessibility; labeled launch and remove actions remain distinct. Preserve haptics and static press appearance.
 
+Power extension: the remote's status row ends with a 64 pt glass power control and a visible Turn off / Turn on label. Standby appears in the status text. Device details remains the content button below. Power uses the established haptic-only press feedback; a confirmed device-state change updates its label.
+
 ## Direction contract
 THESIS: A black-and-silver home controller, used beside a television in subdued light, opens directly into a thumb-operated remote. The established native navigation and working controls stay in place.
 OWN-WORLD: Near-black background, graphite material, platinum type and silver controls. Genuine iOS Liquid Glass supplies refraction where supported; frosted dark surfaces and fine silver edges carry the fallback. System type and SF Symbols remain native.

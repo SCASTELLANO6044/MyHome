@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/tytydraco/LADB",
+  "license": "ADB-LICENSE.txt",
+  "sha256": "0AFEA102225CD4DDA85D2C01F36A56473724B741CC63B6386163EE286EFF268E",
+  "use": "Android debugging client, runs only on the TV stick using its own pairing key",
+  "commit": "60f48029cf9d8e0bc848ca41a7bd76694d4ab796",
+  "file": "app/src/main/jniLibs/armeabi-v7a/libadb.so"
+}

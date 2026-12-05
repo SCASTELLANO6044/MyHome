@@ -1,5 +1,6 @@
 export type AppShortcut = { id: string; name: string; target: string };
 export type Device = {
+  controller_mode?: 'tv';
   id: string; kind: 'android_tv'; name: string; room: string; host: string;
   paired: boolean; connected: boolean; cec: boolean; voice_supported: boolean;
   is_on: boolean | null; current_app: string | null;
@@ -7,7 +8,7 @@ export type Device = {
   info: { manufacturer: string; model: string; sw_version: string } | null;
   apps: AppShortcut[];
 };
-export type Connection = { url: string; token: string };
+export type Connection = { url: string; token: string; mode?: 'tv' };
 export type RootStack = {
   HomeTabs: undefined; Remote: { id: string }; ConnectHome: undefined;
   AddDevice: undefined; DeviceDetails: { id: string };

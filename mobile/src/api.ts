@@ -6,7 +6,7 @@ export function parseConnection(code: string): Connection {
     let trimmed = code.trim();
     if (/^http:\/\//.test(trimmed)) trimmed = new URLSearchParams(new URL(trimmed).hash.slice(1)).get('setup') || '';
     value = JSON.parse(trimmed.startsWith('{') ? trimmed : atob(trimmed.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(trimmed.length / 4) * 4, '=')));
-  } catch { throw new Error('Paste the complete connection code from your computer.'); }
+  } catch { throw new Error('Paste the complete connection code from your TV controller or computer.'); }
   if (!value || typeof value !== 'object' || !('url' in value) || !('token' in value) || typeof value.url !== 'string' || typeof value.token !== 'string') {
     throw new Error('That connection code is missing the home address or key.');
   }
@@ -15,10 +15,10 @@ export function parseConnection(code: string): Connection {
   const privateIP = parts.length === 4 && parts.every(p => Number.isInteger(p) && p >= 0 && p <= 255) &&
     (parts[0] === 10 || (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) || (parts[0] === 192 && parts[1] === 168) || url.hostname === '127.0.0.1');
   if (url.protocol !== 'http:' || (!privateIP && url.hostname !== 'localhost') || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
-    throw new Error('Use the private home-network address printed by the MyHome service.');
+    throw new Error('Use the private home-network address shown by MyHome.');
   }
   if (!/^[A-Za-z0-9_-]{32,100}$/.test(value.token)) throw new Error('That home key is incomplete. Copy the code again.');
-  return { url: url.origin, token: value.token };
+  return { url: url.origin, token: value.token, ...('mode' in value && value.mode === 'tv' ? { mode: 'tv' as const } : {}) };
 }
 
 export async function request<T>(connection: Connection, path: string, method = 'GET', body?: unknown, timeout = 12000): Promise<T> {
@@ -35,7 +35,7 @@ export async function request<T>(connection: Connection, path: string, method = 
     return data as T;
   } catch (error) {
     if (error instanceof Error && (error.name === 'AbortError' || error.message === 'Network request failed' || error.message === 'Failed to fetch')) {
-      throw new Error('Your home is unreachable. Keep the computer on, use the same Wi-Fi, and allow local-network access.');
+      throw new Error(connection.mode === 'tv' ? 'Your TV controller is unreachable. Keep the stick powered, use the same Wi-Fi, and open MyHome Controller on the TV if needed.' : 'Your home is unreachable. Keep the computer on, use the same Wi-Fi, and allow local-network access.');
     }
     throw error;
   } finally { clearTimeout(timer); }

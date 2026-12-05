@@ -18,6 +18,6 @@ export function DeviceDetailsScreen({ navigation, route }: NativeStackScreenProp
     {error ? <ErrorBanner message={error} onDismiss={() => setError('')} /> : null}
     <Button title="Save device" loading={working} disabled={!name.trim() || !room.trim() || !host.trim()} onPress={save} />
     <View style={styles.section}><Heading>Device information</Heading><Row icon="tv" title={device.info?.model || 'Google TV / Android TV'} detail={device.info ? `${device.info.manufacturer} · Remote Service ${device.info.sw_version}` : 'Device details appear when connected.'} /><Row icon="mic" title="Voice search" detail={device.voice_supported ? 'Supported by this stick’s Remote Service' : 'Unavailable while offline, in demo, or on unsupported firmware'} /></View>
-    <Button title="Remove device from home" icon="trash" variant="danger" onPress={() => confirmAction('Remove this device?', 'This removes it from MyHome. Your TV apps, launcher and data stay on the stick.', 'Remove device', () => { void home.remove(device.id).then(() => navigation.popToTop()).catch(e => setError(e.message)); })} />
+    {device.controller_mode !== 'tv' && <Button title="Remove device from home" icon="trash" variant="danger" onPress={() => confirmAction('Remove this device?', 'This removes it from MyHome. Your TV apps, launcher and data stay on the stick.', 'Remove device', () => { void home.remove(device.id).then(() => navigation.popToTop()).catch(e => setError(e.message)); })} />}
   </ScrollView></KeyboardAvoidingView></Screen>;
 }
